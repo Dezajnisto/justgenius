@@ -155,7 +155,7 @@ export function ChatPage({ openChatId, onChatOpened, onOpenSettings }: Props) {
     <div className="page">
       <header className="page-head">
         <h1>Чат</h1>
-        <p>Текстовые модели: DeepSeek, Bratuha и любой OpenAI-совместимый провайдер.</p>
+        <p>Текстовые модели: PlusVibe, DeepSeek, Bratuha и любой OpenAI-совместимый провайдер.</p>
       </header>
 
       <div className="chat-layout">
@@ -220,7 +220,7 @@ export function ChatPage({ openChatId, onChatOpened, onOpenSettings }: Props) {
             </div>
             {!options.length && chatProviders && (
               <div className="notice warn chat-need-key">
-                Нет ни одной чат-модели: укажите ключ DeepSeek, Bratuha или OpenAI-совместимого провайдера.{' '}
+                Нет ни одной чат-модели: укажите ключ PlusVibe, DeepSeek, Bratuha или OpenAI-совместимого провайдера.{' '}
                 <button type="button" className="link-btn" onClick={onOpenSettings}>
                   Открыть настройки
                 </button>

@@ -136,6 +136,8 @@ try {
     if (pvKey) {
       const r = await cdp.eval(`window.jg.saveProvider('plusvibe', {apiKey: ${JSON.stringify(pvKey)}}).then(() => window.jg.testProvider('plusvibe'))`);
       check('PlusVibe: ключ сохранён и проверен', r.ok, r.message);
+      const pvChat = await cdp.eval('window.jg.chatProviders().then(list => { const p = list.find(x => x.id === "plusvibe"); return { models: p ? p.models.length : 0, error: p ? p.error : "нет в списке" }; })');
+      check('PlusVibe: чат-модели в списке', pvChat.models > 50, JSON.stringify(pvChat));
     } else console.log('SKIP PlusVibe: ключ не найден в окружении');
 
     if (brKey) {
@@ -185,6 +187,15 @@ try {
         return { model: variant.addressAs, status: done?.status, error: done?.error, assets: done?.assets?.length || 0, price: done?.priceRub };
       })()`);
       check('PlusVibe: генерация картинки end-to-end', gen.status === 'success' && gen.assets > 0, JSON.stringify(gen));
+
+      const pvChat = await cdp.eval(`(async () => {
+        const job = await window.jg.chatSend({chatId: null, providerId: 'plusvibe', model: 'deepseek-v4.1-flash', content: 'Ответь одним словом: работает'});
+        await new Promise(res => { const off = window.jg.onChatDone(ev => { if (ev.messageId === job.assistantMessage.id) { off(); res(); } }); setTimeout(() => { off(); res(); }, 45000); });
+        const got = await window.jg.chatGet(job.chat.id);
+        const last = got.messages[got.messages.length - 1];
+        return { content: (last.content || '').slice(0, 80), error: last.error };
+      })()`);
+      check('PlusVibe: чат со стримом end-to-end', Boolean(pvChat.content) && !pvChat.error, JSON.stringify(pvChat));
     }
 
     if (GEN && brKey) {

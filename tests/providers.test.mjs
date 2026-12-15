@@ -55,6 +55,18 @@ test('plusvibe.simplifyCatalog: убирает недоступные канал
   assert.equal(out[0].params[0].key, 'resolution');
 });
 
+test('plusvibe.filterChatModels: только чат-модели, без эмбеддингов и реранкеров', () => {
+  const ids = plusvibe.filterChatModels({
+    data: [
+      { id: 'deepseek-v4.1-flash', type: 'chat', endpoints: ['/v1/chat/completions'] },
+      { id: 'qwen3-embedding-8b', type: 'embedding', endpoints: ['/v1/embeddings'] },
+      { id: 'bge-reranker', type: 'rerank', endpoints: ['/v1/rerank'] },
+      { id: 'legacy-chat', endpoints: ['/v1/chat/completions'] },
+    ],
+  });
+  assert.deepEqual(ids, ['deepseek-v4.1-flash', 'legacy-chat']);
+});
+
 test('plusvibe.coerceOpts: enum-строка, число, bool', () => {
   const entry = {
     params: [

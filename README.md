@@ -10,7 +10,7 @@
 
 ## Что умеет
 
-- **Чат** с текстовыми моделями: DeepSeek, чат Bratuha, любой OpenAI-совместимый API
+- **Чат** с текстовыми моделями: PlusVibe (OpenAI-совместимый `/v1`), DeepSeek, чат Bratuha, любой OpenAI-совместимый API
   (OpenAI, OpenRouter, Ollama, LM Studio). Ответ приходит потоком, история чатов
   сохраняется локально.
 - **Картинка, видео, музыка, речь** - через [PlusVibe](https://plusvibeapi.ru) (каталог

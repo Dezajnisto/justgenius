@@ -1,7 +1,7 @@
 {
   "name": "justgenius",
   "productName": "JustGenius",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JustGenius - локальный ИИ-хаб: текст, картинки, видео, музыка и речь в одном месте, со своими ключами (BYOK)",
   "author": "JustGenius",
   "license": "MIT",

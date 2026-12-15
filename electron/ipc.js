@@ -31,7 +31,8 @@ async function loadChatModels(providerId, force = false) {
   const cfg = db.providerConfig(providerId);
   if (!cfg.apiKey) throw new Error('ключ не задан');
   let models = [];
-  if (cfg.kind === 'bratuha') models = await bratuha.chatModels(cfg);
+  if (cfg.kind === 'plusvibe') models = await plusvibe.chatModels(cfg);
+  else if (cfg.kind === 'bratuha') models = await bratuha.chatModels(cfg);
   else if (cfg.kind === 'openai') {
     if (!cfg.baseUrl) throw new Error('не указан base URL');
     models = await openai.listModels(cfg);
@@ -135,7 +136,7 @@ export function registerIpc({ dir, emit: emitFn }) {
     const list = db.listProviders();
     const out = [];
     for (const p of list) {
-      if (p.kind !== 'openai' && p.kind !== 'bratuha') continue;
+      if (p.kind !== 'openai' && p.kind !== 'bratuha' && p.kind !== 'plusvibe') continue;
       const entry = { id: p.id, label: p.label, kind: p.kind, hasKey: p.hasKey, models: [], error: '' };
       try {
         if (p.hasKey) entry.models = await loadChatModels(p.id, Boolean(force));

@@ -76,6 +76,28 @@ export function simplifyCatalog(catalog) {
   return models;
 }
 
+/** Оставляем только чат-модели из ответа /v1/models (там же эмбеддинги и реранкеры). */
+export function filterChatModels(data) {
+  const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : [];
+  return list
+    .filter((m) => m && m.id && (m.type === 'chat' || (Array.isArray(m.endpoints) && m.endpoints.includes('/v1/chat/completions'))))
+    .map((m) => m.id);
+}
+
+/** Список текстовых моделей PlusVibe (OpenAI-совместимый GET /v1/models). */
+export async function chatModels(cfg) {
+  const base = String(cfg.baseUrl || PLUSVIBE_BASE).replace(/\/+$/, '');
+  const res = await fetch(`${base}/v1/models`, {
+    headers: { Authorization: `Bearer ${cfg.apiKey}` },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) throw new Error('PlusVibe не принял ключ (401). Проверьте ключ в настройках.');
+    throw new Error(`PlusVibe не отдал список чат-моделей: ${res.status}`);
+  }
+  return filterChatModels(await res.json());
+}
+
 export function findEntry(models, address) {
   const base = String(address).split(':')[0];
   return models.find((m) => m.model === base) || models.find((m) => m.variants.some((v) => v.addressAs === address)) || null;

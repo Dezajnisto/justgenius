@@ -21,7 +21,7 @@ const THEME_OPTIONS: { id: ThemeMode; label: string; hint: string; icon: React.R
 
 const DESCRIPTIONS: Record<string, string> = {
   plusvibe:
-    'Картинки, видео, музыка, речь и 3D. Каталог моделей открыт без ключа; ключ - из личного кабинета plusvibeapi.ru.',
+    'Картинки, видео, музыка, речь, 3D и текстовые модели (OpenAI-совместимый чат). Каталог медиамоделей открыт без ключа; ключ - из личного кабинета plusvibeapi.ru.',
   bratuha:
     '370+ инструментов и чат-модели. Ключ - из кабинета bratuha.ru, раздел API. Баланс и лимиты ключа - там же.',
   deepseek: 'Текстовые модели DeepSeek. Ключ - из кабинета platform.deepseek.com.',

@@ -12,6 +12,9 @@ app.setName('JustGenius');
 app.setAppUserModelId('ru.justgenius.app');
 
 const dataDir = process.env.JG_USER_DATA || app.getPath('userData');
+// Изолированный профиль для тестов/отладки: свой userData значит и свой
+// single-instance lock (иначе второй экземпляр молча выходит, пока открыт app).
+if (process.env.JG_USER_DATA) app.setPath('userData', process.env.JG_USER_DATA);
 const filesDir = path.join(dataDir, 'files');
 const APP_ROOT = path.join(import.meta.dirname, '..');
 
