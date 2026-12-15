@@ -37,7 +37,7 @@
 ## Репозиторий
 
 - GitHub (public, MIT): https://github.com/Dezajnisto/justgenius, ветка `main`.
-- Витрина: https://justgenius.ru (проект `D:\projects\justgenius.ru`, отдельный репозиторий).
+- Витрина: https://justgenius.ru (отдельный приватный репозиторий на GitVerse).
 
 ## Что осталось
 
