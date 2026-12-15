@@ -1,0 +1,58 @@
+{
+  "name": "justgenius",
+  "productName": "JustGenius",
+  "version": "0.1.0",
+  "description": "JustGenius - локальный ИИ-хаб: текст, картинки, видео, музыка и речь в одном месте, со своими ключами (BYOK)",
+  "author": "JustGenius",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && electron-builder --win",
+    "build:dir": "npm run build:renderer && electron-builder --dir",
+    "start": "electron .",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run test && npm run build:renderer"
+  },
+  "build": {
+    "appId": "ru.justgenius.app",
+    "productName": "JustGenius",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/renderer/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "JustGenius-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "JustGenius"
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^43.3.0",
+    "electron-builder": "^25.1.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}
