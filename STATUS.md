@@ -34,6 +34,11 @@
   0.53 ₽, генерация речи Bratuha 0.12 ₽); распакованная сборка запускается и работает.
 - Документация: `README.md`, `docs/VISION.md`, `AGENTS.md`, `LICENSE` (MIT).
 
+## Репозиторий
+
+- GitHub (public, MIT): https://github.com/Dezajnisto/justgenius, ветка `main`.
+- Витрина: https://justgenius.ru (проект `D:\projects\justgenius.ru`, отдельный репозиторий).
+
 ## Что осталось
 
 - Витрина `justgenius.ru` (сайт на apidcms: скачать, как вставить ключ, скриншоты,

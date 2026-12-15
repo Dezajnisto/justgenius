@@ -4,6 +4,8 @@
 без регистрации и подписок: текст, картинки, видео, музыка и речь в одном окне.
 Ключи провайдеров (BYOK) хранятся только на вашем компьютере.
 
+**Репозиторий:** https://github.com/Dezajnisto/justgenius · **Витрина:** https://justgenius.ru
+
 ![JustGenius: чат](docs/screenshot-chat.png)
 
 ## Что умеет
